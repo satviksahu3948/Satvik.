@@ -1,0 +1,24 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secret Message</title>
+</head>
+<body>
+  <h2>Send a Secret Message</h2>
+  <input type="text" id="message" placeholder="Type your message here" />
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    function sendMessage() {
+      const message = document.getElementById("message").value;
+      const botToken = "8459710623:AAGmlijx7WvcwuURZiNaBuaXillrvzBKqyc"; //
+      const chatId = "6969400031";     //
+
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`)
+        .then(response => alert("Message sent!"))
+        .catch(error => alert("Failed to send message."));
+    }
+  </script>
+</body>
+</html>
